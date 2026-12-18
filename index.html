@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alessandro Poggiana · App per chi lavora in ospedale</title>
+<meta name="description" content="Sono un infermiere e progetto app per chi lavora in ospedale: MyCartellino: turni e busta, ACLS Leader: Timer RCP, Emodynamist: Cath Lab 3D.">
+<meta name="author" content="Alessandro Poggiana">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alessandro Poggiana · App per chi lavora in ospedale">
+<meta property="og:description" content="MyCartellino, ACLS Leader ed Emodynamist: app nate dal lavoro in ospedale.">
+<meta property="og:image" content="https://alepgg.github.io/img/anteprima.png">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona-mycartellino.png">
+<link rel="apple-touch-icon" href="img/icona-mycartellino.png">
+<style>
+  :root {
+    --pagina: #ffffff; --chiaro: #f5f5f7; --testo: #1d1d1f; --secondario: #6e6e73; --terziario: #86868b;
+    --link: #0066cc; --linea: #d2d2d7; --vetro: rgba(255,255,255,.72);
+    --nuovo: #b64400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pagina: #000000; --chiaro: #161617; --testo: #f5f5f7; --secondario: #a1a1a6; --terziario: #86868b;
+      --link: #2997ff; --linea: #424245; --vetro: rgba(22,22,23,.72);
+      --nuovo: #ff791b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--pagina); color: var(--testo);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 17px; line-height: 1.47; letter-spacing: -.022em; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+  .titolo { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-weight: 600; text-wrap: balance; }
+
+  /* Barra globale, in vetro */
+  nav {
+    position: sticky; top: 0; z-index: 10; background: var(--vetro);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  }
+  nav .riga { max-width: 1024px; margin: 0 auto; padding: 0 22px; height: 44px; display: flex; align-items: center; justify-content: space-between; }
+  nav .nome { color: var(--testo); font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+  nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--testo); opacity: .8; font-size: 12px; letter-spacing: -.01em; }
+  nav ul a:hover { opacity: 1; text-decoration: none; }
+
+  /* Apertura */
+  .apertura { text-align: center; padding: 72px 22px 64px; }
+  .apertura .chi { font-size: 21px; font-weight: 600; color: var(--secondario); margin: 0 0 6px; letter-spacing: .011em; }
+  .apertura h1 { font-size: clamp(44px, 7.5vw, 80px); line-height: 1.05; letter-spacing: -.015em; margin: 0 auto; max-width: 13ch; }
+  .apertura p.racconto { font-size: clamp(19px, 2.3vw, 24px); line-height: 1.33; color: var(--secondario); max-width: 30em; margin: 20px auto 0; text-wrap: pretty; letter-spacing: .009em; }
+
+  /* Fasce delle app, come la home di apple.com */
+  .fascia { text-align: center; padding: 56px 22px 0; overflow: hidden; margin: 0 0 12px; }
+  .fascia.chiara { background: var(--chiaro); }
+  .fascia.nera { background: #000; color: #f5f5f7; }
+  .fascia.nera .slogan { color: #f5f5f7; }
+  .fascia.nera a { color: #2997ff; }
+  .fascia .icona { width: 64px; height: 64px; margin: 0 auto 14px; }
+  .fascia .novita { display: block; color: var(--nuovo); font-size: 17px; font-weight: 600; margin-bottom: 4px; letter-spacing: -.01em; }
+  .fascia h2 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.07; letter-spacing: -.005em; margin: 0; }
+  .fascia .slogan { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.14; font-weight: 400; margin: 8px auto 0; max-width: 24em; letter-spacing: .007em; text-wrap: balance; }
+  .fascia .descrizione { font-size: 17px; color: var(--secondario); max-width: 36em; margin: 16px auto 0; text-wrap: pretty; }
+  .fascia.nera .descrizione { color: #a1a1a6; }
+  .fascia .azioni { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .bottone { display: inline-block; padding: 11px 21px; border-radius: 980px; font-size: 17px; letter-spacing: -.01em; }
+  .bottone.pieno { background: #0071e3; color: #fff; }
+  .bottone.pieno:hover { background: #0077ed; text-decoration: none; }
+  .bottone.vuoto { border: 1px solid #0071e3; color: #0071e3; }
+  .fascia.nera .bottone.pieno { color: #fff; }
+  .fascia.nera .bottone.vuoto { border-color: #2997ff; color: #2997ff; }
+  .bottone.vuoto:hover { background: #0071e3; color: #fff; text-decoration: none; }
+  .fascia .dispositivi { display: block; margin: 40px auto 0; width: min(520px, 86vw); height: auto; }
+  .fascia .dispositivi.stretti { width: min(370px, 62vw); }
+  .fascia .piede { font-size: 12px; color: var(--terziario); margin: 18px 0 32px; }
+
+  /* Come lavoro */
+  .metodo { max-width: 1024px; margin: 0 auto; padding: 80px 22px 40px; }
+  .metodo h2 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.07; text-align: center; margin: 0 0 48px; }
+  .regole { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .regola { background: var(--chiaro); border-radius: 18px; padding: 32px 28px 36px; }
+  .regola .numero { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-size: 48px; font-weight: 600; line-height: 1; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #0a84ff, #5e5ce6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .regola:nth-child(2) .numero { background-image: linear-gradient(135deg, #30d158, #0a84ff); }
+  .regola:nth-child(3) .numero { background-image: linear-gradient(135deg, #ff9f0a, #ff375f); }
+  .regola h3 { font-size: 24px; line-height: 1.17; margin: 18px 0 10px; letter-spacing: .009em; }
+  .regola p { margin: 0; color: var(--secondario); }
+
+  /* Contatto */
+  .contatto { text-align: center; padding: 72px 22px 96px; }
+  .contatto h2 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.07; margin: 0; }
+  .contatto p { font-size: clamp(19px, 2.3vw, 21px); color: var(--secondario); max-width: 28em; margin: 14px auto 26px; text-wrap: balance; }
+
+  footer { background: var(--chiaro); color: var(--terziario); font-size: 12px; line-height: 1.33; }
+  footer .riga { max-width: 1024px; margin: 0 auto; padding: 18px 22px 28px; }
+  footer p { margin: 0 0 9px; }
+  footer .note { padding-bottom: 10px; border-bottom: 1px solid var(--linea); margin-bottom: 12px; }
+  footer a { color: var(--secondario); }
+
+  .icona { border-radius: 22.37%; display: block; }
+  .fascia.chiara .icona { box-shadow: 0 0 0 .5px rgba(0,0,0,.08); }
+
+  @media (max-width: 734px) {
+    nav ul { gap: 20px; }
+    .apertura { padding: 48px 22px 44px; }
+    .regole { grid-template-columns: 1fr; }
+    .fascia { padding-top: 48px; }
+  }
+  @media (max-width: 420px) { nav ul { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .entra { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .entra.visibile { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigazione">
+  <div class="riga">
+    <a class="nome" href="#">Alessandro Poggiana</a>
+    <ul>
+      <li><a href="#mycartellino">MyCartellino</a></li>
+      <li><a href="#aclsleader">ACLS Leader</a></li>
+      <li><a href="#emodynamist">Emodynamist</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="apertura">
+    <p class="chi">Alessandro Poggiana, infermiere</p>
+    <h1 class="titolo">App per chi lavora in ospedale.</h1>
+    <p class="racconto">Quando qualcosa fa perdere tempo a me o ai colleghi, provo a risolverlo con un’app. Semplice da usare, chiara, utile anche alle tre di notte. Le idee nascono in turno; il resto lo faccio io, dalla prima idea all’ultimo dettaglio.</p>
+  </header>
+
+  <section id="mycartellino" class="fascia chiara" aria-labelledby="t-mycartellino">
+    <img class="icona entra" src="img/icona-mycartellino.png" alt="" width="64" height="64">
+    <span class="novita entra">Nuova</span>
+    <h2 id="t-mycartellino" class="titolo entra">MyCartellino: turni e busta</h2>
+    <p class="slogan entra">Ogni extra, ritrovato in busta paga.</p>
+    <p class="descrizione entra">Metti accanto la stampa del cartellino e il cedolino: ti dice che cosa ti hanno pagato, che cosa deve ancora arrivare e che cosa chiedere all’ufficio del personale. Per chi lavora nella sanità toscana. Gratis, e i documenti restano sul telefono.</p>
+    <div class="azioni entra">
+      <a class="bottone pieno" href="https://apps.apple.com/it/app/id6844280138">Scaricala</a>
+      <a class="bottone vuoto" href="https://alepgg.github.io/mycartellino/support.html">Scopri di più</a>
+    </div>
+    <img class="dispositivi entra" src="img/mycartellino.webp" alt="MyCartellino su iPhone: il calendario dei turni e la busta di settembre con gli extra arrivati" width="1042" height="1052" loading="lazy">
+    <p class="piede">iPhone e iPad</p>
+  </section>
+
+  <section id="aclsleader" class="fascia nera" aria-labelledby="t-aclsleader">
+    <img class="icona entra" src="img/icona-aclsleader.png" alt="" width="64" height="64">
+    <h2 id="t-aclsleader" class="titolo entra">ACLS Leader: Timer RCP</h2>
+    <p class="slogan entra">Il time leader della rianimazione. Anche al polso.</p>
+    <p class="descrizione entra">Per allenarsi a guidare una RCP e tenere i tempi: cicli da due minuti, adrenalina e scariche sempre sotto gli occhi, un registro con l’orario di ogni evento e il debriefing finale. Su Apple Watch funziona anche senza iPhone.</p>
+    <div class="azioni entra">
+      <a class="bottone pieno" href="https://apps.apple.com/it/app/id6833923864">Scaricala</a>
+      <a class="bottone vuoto" href="https://alepgg.github.io/aclsleader/support.html">Scopri di più</a>
+    </div>
+    <img class="dispositivi stretti entra" src="img/aclsleader.webp" alt="ACLS Leader su iPhone e Apple Watch: il ciclo di RCP con il conto alla rovescia dell’analisi del ritmo" width="725" height="1030" loading="lazy">
+    <p class="piede">iPhone, iPad e Apple Watch</p>
+  </section>
+
+  <section id="emodynamist" class="fascia chiara" aria-labelledby="t-emodynamist">
+    <img class="icona entra" src="img/icona-emodynamist.png" alt="" width="64" height="64">
+    <h2 id="t-emodynamist" class="titolo entra">Emodynamist: Cath Lab 3D</h2>
+    <p class="slogan entra">La sala di emodinamica, in tre dimensioni.</p>
+    <p class="descrizione entra">Un arco a C, il cuore e l’albero coronarico ricostruiti in 3D. Scegli l’angolazione, inietti il contrasto e capisci perché una proiezione apre un vaso e un’altra lo accavalla: quello che in sala si impara guardando.</p>
+    <div class="azioni entra">
+      <a class="bottone pieno" href="https://apps.apple.com/it/app/id6834798223">Scaricala</a>
+    </div>
+    <img class="dispositivi entra" src="img/emodynamist.webp" alt="Emodynamist su iPhone: la scopia con il contrasto nella discendente anteriore e il modello 3D del cuore" width="1042" height="1052" loading="lazy">
+    <p class="piede">iPhone e iPad</p>
+  </section>
+
+  <section class="metodo" aria-labelledby="t-metodo">
+    <h2 id="t-metodo" class="titolo entra">Come lavoro.</h2>
+    <div class="regole">
+      <div class="regola entra">
+        <div class="numero">1</div>
+        <h3 class="titolo">Prima il turno, poi lo schermo.</h3>
+        <p>Ogni funzione nasce da una situazione vera, in reparto o in sala. Se non serve a chi lavora, non entra.</p>
+      </div>
+      <div class="regola entra">
+        <div class="numero">2</div>
+        <h3 class="titolo">I tuoi dati restano tuoi.</h3>
+        <p>Niente account e niente server: MyCartellino e ACLS Leader non raccolgono nessun dato. Quello che inserisci resta sul tuo dispositivo.</p>
+      </div>
+      <div class="regola entra">
+        <div class="numero">3</div>
+        <h3 class="titolo">Curate fino all’ultimo dettaglio.</h3>
+        <p>Chiare di giorno e di notte, leggibili con il testo grande, pronte per VoiceOver. In ospedale un’app deve funzionare anche quando sei stanco.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="contatto" aria-labelledby="t-contatti">
+    <h2 id="t-contatti" class="titolo entra">Parliamone.</h2>
+    <p class="entra">Un’idea, un problema che ti fa perdere tempo ogni turno, un consiglio su una delle app: scrivimi, leggo tutto.</p>
+    <a class="bottone pieno entra" href="mailto:gattoniegattini@gmail.com?subject=Ciao%20Alessandro">Scrivimi</a>
+  </section>
+</main>
+
+<footer>
+  <div class="riga">
+    <p class="note">Le app sono progetti personali e indipendenti: non sono collegate ad aziende sanitarie, enti pubblici o produttori di software. Aiutano a capire e ad allenarsi e non sostituiscono protocolli, linee guida né l’ufficio del personale. Apple, iPhone, iPad, Apple Watch e App Store sono marchi di Apple Inc.</p>
+    <p>Privacy: <a href="https://alepgg.github.io/mycartellino/privacy.html">MyCartellino</a> · <a href="https://alepgg.github.io/aclsleader/privacy.html">ACLS Leader</a></p>
+    <p>© 2026 Alessandro Poggiana</p>
+  </div>
+</footer>
+
+<script>
+  // Titoli e immagini salgono piano quando entrano nello schermo (niente con «Riduci movimento»).
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const osserva = new IntersectionObserver(voci => voci.forEach(v => {
+      if (v.isIntersecting) { v.target.classList.add('visibile'); osserva.unobserve(v.target); }
+    }), { threshold: .1 });
+    document.querySelectorAll('.entra').forEach(e => osserva.observe(e));
+  } else {
+    document.querySelectorAll('.entra').forEach(e => e.classList.add('visibile'));
+  }
+</script>
+</body>
+</html>
